@@ -71,8 +71,15 @@ class _RegisterScreenState extends State<RegisterScreen> {
                   onPressed: () => setState(() => _obscureText = !_obscureText),
                 ),
                 validator: (value) => (value != null && value.length >= 6) ? null : "Mínimo 6 caracteres",
-              ),
+              ),              
               const SizedBox(height: 15),
+              CustomTextField(
+                label: "Confirmar Contraseña",
+                hint: "******",
+                isPassword: _obscureText,
+                validator: (value) => value == _passController.text ? null : "Las contraseñas no coinciden",
+              ),
+              const SizedBox(height: 30),
 
               PrimaryButton(
                 text: "Registrarse",
