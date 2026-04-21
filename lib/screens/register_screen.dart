@@ -74,14 +74,6 @@ class _RegisterScreenState extends State<RegisterScreen> {
               ),
               const SizedBox(height: 15),
 
-              CustomTextField(
-                label: "Confirmar Contraseña",
-                hint: "******",
-                isPassword: _obscureText,
-                validator: (value) => value == _passController.text ? null : "Las contraseñas no coinciden",
-              ),
-              const SizedBox(height: 30),
-
               PrimaryButton(
                 text: "Registrarse",
                 onPressed: () {

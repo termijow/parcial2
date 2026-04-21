@@ -12,7 +12,14 @@ class LoginScreen extends StatefulWidget {
 
 class _LoginScreenState extends State<LoginScreen> {
   final _formKey = GlobalKey<FormState>();
+  final _usernameController = TextEditingController();
   bool _obscureText = true;
+
+  @override
+  void dispose() {
+    _usernameController.dispose();
+    super.dispose();
+  }
 
   void _simulateGoogleLogin() {
     showDialog(
@@ -25,7 +32,7 @@ class _LoginScreenState extends State<LoginScreen> {
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(content: Text('Acceso con Google Exitoso')),
       );
-      Navigator.pushReplacementNamed(context, '/home');
+      Navigator.pushReplacementNamed(context, '/home', arguments: _usernameController.text);
     });
   }
 
@@ -44,6 +51,7 @@ class _LoginScreenState extends State<LoginScreen> {
               CustomTextField(
                 label: "nombre de usuario",
                 hint: "XefizouL",
+                controller: _usernameController,
               ),
               const SizedBox(height: 15),
               CustomTextField(
@@ -67,12 +75,11 @@ class _LoginScreenState extends State<LoginScreen> {
                 text: "Iniciar Sesión",
                 onPressed: () {
                   if (_formKey.currentState!.validate()) {
-                    Navigator.pushReplacementNamed(context, '/home');
+                    Navigator.pushReplacementNamed(context, '/home', arguments: _usernameController.text);
                   }
                 },
               ),
               const SizedBox(height: 15),
-              SocialButton(text: "Continuar con Google", onPressed: _simulateGoogleLogin),
               TextButton(
                 onPressed: () => Navigator.pushNamed(context, '/register'),
                 child: const Text("¿No tienes cuenta? Regístrate"),

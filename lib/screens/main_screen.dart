@@ -1,9 +1,7 @@
 import 'package:flutter/material.dart';
-import '../widgets/custom_text_field.dart';
 import '../widgets/primary_button.dart';
 import '../widgets/social_button.dart';
 import '../widgets/social_button_facebook.dart';
-
 
 class MainScreen extends StatefulWidget {
   const MainScreen({super.key});
@@ -14,7 +12,7 @@ class MainScreen extends StatefulWidget {
 
 class _MainScreenState extends State<MainScreen> {
   final _formKey = GlobalKey<FormState>();
-  bool _obscureText = true;
+  bool _showImage = true;
 
   void _simulateGoogleLogin() {
     showDialog(
@@ -34,35 +32,34 @@ class _MainScreenState extends State<MainScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      body: Padding(
-        padding: const EdgeInsets.all(20.0),
-        child: Form(
-          key: _formKey,
-          child: Column(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [             
-              PrimaryButton(
-                text: "Iniciar Sesión",
-                onPressed: () {
-                  if (_formKey.currentState!.validate()) {
-                    Navigator.pushReplacementNamed(context, '/login');
-                  }
-                },
-              ),
-              const SizedBox(height: 15),
-              PrimaryButton(
-                text: "Registrate",
-                onPressed: () {
-                  if (_formKey.currentState!.validate()) {
-                    Navigator.pushReplacementNamed(context, '/register');
-                  }
-                },
-              ),
-              const SizedBox(height: 350),
-              SocialButton(text: "Google", onPressed: _simulateGoogleLogin),
-              const SizedBox(height: 15),
-              SocialButtonFacebook(text: "Facebook", onPressed: _simulateGoogleLogin),
-            ],
+      body: SafeArea(
+        child: Padding(
+          padding: const EdgeInsets.all(20.0),
+          child: Form(
+            key: _formKey,
+            child: Column(
+              children: [
+                const SizedBox(height: 20),
+                const Spacer(),
+                PrimaryButton(
+                  text: "Iniciar Sesión",
+                  onPressed: () {
+                    Navigator.pushNamed(context, '/login');
+                  },
+                ),
+                const SizedBox(height: 15),
+                PrimaryButton(
+                  text: "Registrate",
+                  onPressed: () {
+                    Navigator.pushNamed(context, '/register');
+                  },
+                ),
+                const Spacer(),
+                SocialButton(text: "Google", onPressed: _simulateGoogleLogin),
+                const SizedBox(height: 15),
+                SocialButtonFacebook(text: "Facebook", onPressed: _simulateGoogleLogin),
+              ],
+            ),
           ),
         ),
       ),
